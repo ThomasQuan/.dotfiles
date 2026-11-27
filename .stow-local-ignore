@@ -1,0 +1,11 @@
+\.git
+\.gitignore
+\.gitmodules
+\.stow-local-ignore
+\.DS_Store
+^/README.*
+^/install\.sh
+^/Brewfile
+^/extras
+^/\.zshrc$
+^/\.gitconfig$

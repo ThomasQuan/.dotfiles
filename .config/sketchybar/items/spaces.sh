@@ -1,15 +1,14 @@
 #!/bin/bash
 
-SPACE_ICONS=("0:~" "1:WEB" "2:CHAT" "3:DEV" "4:REVERSE" "5:CAPTURE" "6:NOTE" "7:MEDIA" "8:REMOTE" "9:Others")
+# AeroSpace workspaces (see ~/.config/aerospace/aerospace.toml exec-on-workspace-change)
+sketchybar --add event aerospace_workspace_change
 
-# 修改padding可以实现堆叠模式,目前未使用
 SPACE=(
     icon.padding_left=12
     icon.padding_right=2
     icon.font="$FONT:Bold:12.0"
-    icon.color=$LOVE
-    icon.highlight_color=$ROSE
-    # label.font="$FONT:Bold:12.0"
+    icon.color=$SUBTLE
+    icon.highlight_color=$LOVE
     label.font="sketchybar-app-font:Regular:12.0"
     label.padding_left=2
     label.padding_right=12
@@ -22,19 +21,12 @@ SPACE=(
     script="$PLUGIN_DIR/spaces.sh"
 )
 
-sid=0
-for i in "${!SPACE_ICONS[@]}"
-do
-    sid=$(($i+1))
-    sketchybar --add space space.$sid left
-    sketchybar --set space.$sid "${SPACE[@]}"
-    sketchybar --set space.$sid associated_space=$sid
-    sketchybar --set space.$sid icon=${SPACE_ICONS[i]}
-    sketchybar --subscribe space.$sid mouse.clicked
+for sid in $(aerospace list-workspaces --all); do
+    sketchybar --add item space.$sid left \
+               --set space.$sid "${SPACE[@]}" icon="$sid" click_script="aerospace workspace $sid" \
+               --subscribe space.$sid aerospace_workspace_change front_app_switched
 done
 
 sketchybar --add bracket spaces '/space\..*/' --set spaces background.color=$OVERLAY background.corner_radius=10 background.height=26
 
-sketchybar --add item yabai_mode left --set yabai_mode update_freq=3 script="$PLUGIN_DIR/yabai.sh" click_script="$PLUGIN_DIR/yabai_click.sh" --subscribe yabai_mode space_change
-
-sketchybar --add item separator left --set separator icon="$SPACE_SEPARATOR" icon.font="$FONT:Bold:12.0" background.padding_left=4 background.padding_right=4 label.drawing=off icon.color=$GOLD script="$PLUGIN_DIR/space_windows.sh" --subscribe separator space_windows_change
+sketchybar --add item separator left --set separator icon="$SPACE_SEPARATOR" icon.font="$FONT:Bold:12.0" background.padding_left=4 background.padding_right=4 label.drawing=off icon.color=$GOLD

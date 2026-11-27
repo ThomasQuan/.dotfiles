@@ -1,13 +1,13 @@
 #!/bin/bash
 
+# Soshoku Washi: accent red active, parchment border inactive
 options=(
   style=round
   order=above
-  width=2.0
+  width=4.0
   hidpi=on
-  active_color=0xffD08770
-  inactive_color=0xff1E222A
-  background_color=0xff1E222A
+  active_color=0xff9E4737
+  inactive_color=0xffC4B796
 )
 
 borders "${options[@]}"

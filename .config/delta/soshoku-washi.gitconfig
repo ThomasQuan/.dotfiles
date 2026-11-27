@@ -1,0 +1,25 @@
+[delta "soshoku-washi"]
+	light = true
+	syntax-theme = soshoku-washi
+	blame-palette = "#E8DEC8 #DFD3BA #EEE6D3 #D5C8AB"
+	commit-decoration-style = "#7A7164" bold box ul
+	file-decoration-style = "#7A7164"
+	file-style = "#2C2825"
+	hunk-header-decoration-style = "#C4B796" box ul
+	hunk-header-file-style = bold
+	hunk-header-line-number-style = bold "#5F574D"
+	hunk-header-style = file line-number syntax
+	line-numbers-left-style = "#7A7164"
+	line-numbers-minus-style = bold "#A83A2C"
+	line-numbers-plus-style = bold "#4C6A3A"
+	line-numbers-right-style = "#7A7164"
+	line-numbers-zero-style = "#968C7B"
+	minus-emph-style = bold syntax "#E3B4A6"
+	minus-style = syntax "#EBCFBF"
+	plus-emph-style = bold syntax "#C3CDA8"
+	plus-style = syntax "#DCE0C2"
+	map-styles = \
+		bold purple => syntax "#CBBFD4", \
+		bold blue => syntax "#B9C4CF", \
+		bold cyan => syntax "#B4CCC5", \
+		bold yellow => syntax "#DDC48F"

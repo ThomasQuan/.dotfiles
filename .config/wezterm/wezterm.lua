@@ -25,7 +25,7 @@ c.audible_bell = "Disabled"
 c.scrollback_lines = 3000
 c.default_workspace = "main"
 c.max_fps = 240
-c.term = "wezterm"
+
 -- appearance
 appearance.apply_to_config(c)
 
@@ -44,10 +44,5 @@ bar.apply_to_config(c, {
     },
   },
 })
-
-c.colors = c.colors or {}
-c.colors.cursor_bg = "#f6c177"
-c.colors.cursor_fg = "#232136"
-c.colors.cursor_border = "#f6c177"
 
 return c

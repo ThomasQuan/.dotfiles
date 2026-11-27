@@ -74,4 +74,42 @@
     "reveal_target": "center",
     "hide": "never",
   },
+  {
+    // Regenerates the `// >>> search-scopes: <repo>` block in keymap.json from
+    // ~/.config/zed/search-scopes/<repo>.json. Runs in the worktree root.
+    "label": "search scopes: refresh",
+    "command": "node",
+    "args": ["$HOME/.config/zed/scripts/search-scopes.ts", "install"],
+    "reveal": "no_focus",
+    "hide": "on_success",
+    "show_summary": false,
+    "show_command": false,
+  },
+  {
+    "label": "search scopes: print",
+    "command": "node",
+    "args": ["$HOME/.config/zed/scripts/search-scopes.ts", "print"],
+    "reveal": "always",
+    "reveal_target": "center",
+    "hide": "never",
+    "show_command": false,
+  },
+  {
+    "label": "Reset hard to $ZED_GIT_SHA_SHORT",
+    "command": "git",
+    "args": ["reset", "--hard", "$ZED_GIT_SHA"],
+    "tags": ["git-command"],
+  },
+  {
+    "label": "Reset soft to $ZED_GIT_SHA_SHORT",
+    "command": "git",
+    "args": ["reset", "--soft", "$ZED_GIT_SHA"],
+    "tags": ["git-command"],
+  },
+  {
+    "label": "Cherry-pick $ZED_GIT_SHA_SHORT into current branch",
+    "command": "git",
+    "args": ["cherry-pick", "$ZED_GIT_SHA"],
+    "tags": ["git-command"],
+  },
 ]

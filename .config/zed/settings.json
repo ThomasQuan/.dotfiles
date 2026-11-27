@@ -7,52 +7,55 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "mermaid_font_family": "Fira Mono",
+  "which_key": {
+    "enabled": true,
+  },
+  "minimap": {
+    "show": "never",
+  },
+  "markdown_preview": {
+    "heading_font_weight": 500.0,
+    "font_size": 14.0,
+    "font_family": "FiraCode Nerd Font",
+    "code_font_family": "FiraCode Nerd Font",
+  },
   "file_finder": {
-    "include_ignored": "smart"
+    "include_ignored": "smart",
   },
   "git": {
     "git_gutter": "tracked_files",
-    "file_diff": {
-      
-    },
+    "file_diff": {},
     "inline_blame": {
-      "show_commit_summary": false
+      "show_commit_summary": false,
     },
-    "diff_base": "head",
+    "diff_base": "default_branch",
     "hunk_style": "staged_hollow",
-    "disable_git": false
+    "disable_git": false,
   },
-  "title_bar": {
-    
-  },
+  "title_bar": {},
   "lsp_results_location": "picker",
-  "diff_view_style": "split",
-  "markdown_preview_font_size": 16.0,
-  "agent_buffer_font_size": 16.0,
-  "agent_ui_font_size": 16.0,
-  "agent_ui_font_family": "Fira Mono",
-  "agent_buffer_font_family": "Fira Mono",
-  "buffer_font_weight": 500.0,
-  "markdown_preview_font_family": "Fira Mono",
-  "markdown_preview_code_font_family": "Fira Mono",
+  "diff_view_style": "unified",
+  "agent_buffer_font_size": 14.0,
+  "agent_ui_font_size": 14.0,
+  "agent_ui_font_family": "FiraCode Nerd Font",
+  "agent_buffer_font_family": "FiraCode Nerd Font",
+  "buffer_font_weight": 450.0,
   "format_on_save": "on",
   "autosave": "on_focus_change",
   "edit_predictions": {
-    "ollama": {
-      "api_url": "http://localhost:11434",
-    },
     "mode": "subtle",
-    "allow_data_collection": "no",
+    "provider": "copilot",
   },
   "cli_default_open_behavior": "new_window",
-  "ui_font_weight": 500.0,
-  "ui_font_family": "Fira Mono",
+  "ui_font_weight": 450.0,
+  "ui_font_family": "FiraCode Nerd Font",
   "buffer_line_height": "comfortable",
-  "buffer_font_family": "Fira Mono",
+  "buffer_font_family": "FiraCode Nerd Font",
   "terminal": {
-    "font_weight": 500.0,
-    "font_family": "Fira Mono",
-    "font_size": 16.0,
+    "font_weight": 450.0,
+    "font_family": "FiraCode Nerd Font",
+    "font_size": 14.0,
     "shell": {
       "with_arguments": {
         "program": "/opt/homebrew/bin/zsh",
@@ -71,17 +74,19 @@
     "enable_preview_from_file_finder": true,
   },
   "icon_theme": {
-    "mode": "dark",
-    "light": "Catppuccin Macchiato",
-    "dark": "Material Icon Theme",
+    "mode": "system",
+    "light": "Soft Charmed Icons",
+    "dark": "Soft Charmed Icons",
   },
   "vim": {
+    "show_edit_predictions_in_normal_mode": false,
     "toggle_relative_line_numbers": true,
   },
   "relative_line_numbers": "enabled",
   "git_panel": {
+    "sort_by": "path",
     "show_count_badge": false,
-    "entry_primary_click_action": "file_diff",
+    "entry_primary_click_action": "view_file",
     "group_by": "staging",
     "dock": "right",
     "file_icons": true,
@@ -98,9 +103,13 @@
     "anthropic_retention": false,
   },
   "agent": {
+    "threads_sidebar": {
+      "position": "left",
+    },
+    "show_turn_stats": true,
+    "thinking_display": "preview",
     "single_file_review": true,
     "default_profile": "write",
-    "sidebar_side": "left",
     "default_model": {
       "effort": "high",
       "provider": "anthropic",
@@ -110,48 +119,30 @@
     "dock": "left",
     "terminal_init_command": "",
     "favorite_models": [],
-    "play_sound_when_agent_done": "when_hidden",
+    "play_sound_when_agent_done": "never",
     "model_parameters": [],
   },
   "vim_mode": true,
   "agent_servers": {
     "opencode": {
       "favorite_config_option_values": {
-        "effort": ["medium"],
+        "mode": ["plan"],
       },
       "default_config_options": {
-        "mode": "plan",
+        "mode": "build",
         "effort": "medium",
-        "model": "ai-model-router/deepseek-ai/DeepSeek-V4-Pro-0813",
-      },
-      "type": "registry",
-    },
-    "claude-acp": {
-      "favorite_config_option_values": {
-        "mode": ["acceptEdits"],
-      },
-      "default_config_options": {
-        "effort": "medium",
-        "model": "default",
-        "agent": "code-simplifier:code-simplifier",
-        "mode": "auto",
-      },
-      "type": "registry",
-    },
-    "cursor": {
-      "default_config_options": {
-        "model": "grok-4.6",
+        "model": "ai-model-router/Claude Opus 5.5",
       },
       "type": "registry",
     },
   },
   "base_keymap": "Zed",
-  "ui_font_size": 16.0,
-  "buffer_font_size": 16.0,
+  "ui_font_size": 14.0,
+  "buffer_font_size": 14.0,
   "theme": {
     "mode": "system",
-    "light": "One Light",
-    "dark": "Ayu Dark",
+    "light": "Soshoku Washi",
+    "dark": "Soshoku Washi",
   },
   "language_models": {
     "openai": {
@@ -166,14 +157,26 @@
     },
   },
   "languages": {
+    "Go": {
+      "language_servers": ["gopls"],
+      "formatter": "language_server",
+      "code_actions_on_format": { "source.organizeImports": true },
+    },
     "JavaScript": {
-      "language_servers": ["typescript-ls"],
+      "language_servers": ["typescript-ls", "eslint"],
     },
     "TypeScript": {
-      "language_servers": ["typescript-ls"],
+      "language_servers": ["typescript-ls", "eslint"],
     },
     "TSX": {
-      "language_servers": ["typescript-ls"],
+      "language_servers": ["typescript-ls", "eslint"],
+    },
+  },
+  "lsp": {
+    "gopls": {
+      "settings": {
+        "gofumpt": true,
+      },
     },
   },
   "tabs": {

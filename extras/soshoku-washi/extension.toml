@@ -1,0 +1,7 @@
+id = "soshoku-washi"
+name = "Soshoku Washi"
+version = "0.0.1"
+schema_version = 1
+authors = ["Soshoku Washi: warm parchment and sumi ink, built for day and night reading"]
+description = ""
+repository = "https://github.com/your-name/my-zed-extension"

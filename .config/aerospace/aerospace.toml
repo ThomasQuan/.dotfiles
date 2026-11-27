@@ -1,6 +1,9 @@
 # Place a copy of this config to ~/.aerospace.toml
 # After that, you can edit ~/.aerospace.toml to your liking
 
+config-version = 2
+
+
 # It's not necessary to copy all keys to your config.
 # If the key is missing in your config, "default-config.toml" will serve as a fallback
 
@@ -9,28 +12,24 @@
 # Available commands: https://nikitabobko.github.io/AeroSpace/commands
 after-login-command = []
 
-# You can use it to add commands that run after AeroSpace startup.
-# 'after-startup-command' is run after 'after-login-command'
-# Available commands : https://nikitabobko.github.io/AeroSpace/commands
+# Start sketchybar and JankyBorders (borders reads ~/.config/borders/bordersrc)
 after-startup-command = [
-  'exec-and-forget sketchybar >> $HOME/.sketchybar/service.log 2>&1',
-  # JankyBorders has a built-in detection of already running process,
-  # so it won't be run twice on AeroSpace restart
-  'exec-and-forget borders active_color=0xffe1e3e4 inactive_color=0xff494d64 width=5.0',
+  'exec-and-forget /opt/homebrew/bin/sketchybar',
+  'exec-and-forget /opt/homebrew/bin/borders',
 ]
 
-# Notify Sketchybar about workspace change
+# Notify sketchybar about workspace change
 exec-on-workspace-change = [
   '/bin/bash',
   '-c',
-  'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE FOCUSED_DISPLAY=$(aerospace list-monitors --focused | awk "{print $1}")',
+  '/opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE PREV_WORKSPACE=$AEROSPACE_PREV_WORKSPACE',
 ]
 
-# Notify Sketchybar about focuse change
-# See https://nikitabobko.github.io/AeroSpace/guide#on-focus-changed-callbacks
+# Notify sketchybar about focus change
 on-focus-changed = [
-  'exec-and-forget sketchybar --trigger aerospace_focus_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
+  'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_focus_change',
 ]
+
 
 # Start AeroSpace at login
 start-at-login = true
@@ -42,7 +41,7 @@ enable-normalization-opposite-orientation-for-nested-containers = true
 # See: https://nikitabobko.github.io/AeroSpace/guide#layouts
 # The 'accordion-padding' specifies the size of accordion padding
 # You can set 0 to disable the padding feature
-accordion-padding = 15
+accordion-padding = 5
 
 # Possible values: tiles|accordion
 default-root-container-layout = 'tiles'
@@ -70,17 +69,26 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 #                 Monitor pattern is the same as for 'workspace-to-monitor-force-assignment'.
 #                 See: https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
 [gaps]
-inner.horizontal = 10
-inner.vertical = 10
-outer.left = 10
-outer.bottom = 10
-outer.top = [
-  { monitor."LG HDR 4K" = 40 },
-  { monitor."LG ULTRAGEAR" = 40 },
-  { monitor."Sidecar Display" = 40 },
-  10,
-]
-outer.right = 10
+inner.horizontal = 5
+inner.vertical = 5
+outer.left = 5
+outer.bottom = 5
+outer.top = 42 # room for sketchybar
+outer.right = 5
+
+# Workspaces 1-5 are pinned to the main (external) monitor.
+# Workspace S is pinned to the secondary (built-in laptop) monitor and is floating-only.
+#
+# Monitor unplug behavior: because 1-5 follow 'main', when the external cable is
+# unplugged macOS promotes the built-in to main and all 5 workspaces move there.
+# a secondary display. To control which monitor macOS treats as 'main', drag the
+# menu-bar icon in System Settings → Displays.
+[workspace-to-monitor-force-assignment]
+    1 = 'main'
+    2 = 'main'
+    3 = 'main'
+    4 = 'main'
+    5 = 'main'
 
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -110,6 +118,7 @@ outer.right = 10
 alt-t = 'exec-and-forget wezterm start'
 
 alt-f = 'fullscreen'
+alt-shift-f = 'layout floating tiling'   # Toggle float for the focused window
 
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#layout
@@ -138,12 +147,14 @@ alt-1 = 'workspace 1'
 alt-2 = 'workspace 2'
 alt-3 = 'workspace 3'
 alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
 alt-shift-1 = 'move-node-to-workspace 1'
 alt-shift-2 = 'move-node-to-workspace 2'
 alt-shift-3 = 'move-node-to-workspace 3'
 alt-shift-4 = 'move-node-to-workspace 4'
+alt-shift-5 = 'move-node-to-workspace 5'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
 alt-tab = 'workspace-back-and-forth'

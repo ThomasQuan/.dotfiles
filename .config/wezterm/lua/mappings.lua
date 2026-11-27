@@ -37,6 +37,22 @@ local keys = function()
     keybind({ mod.l }, "c", act.SpawnTab "CurrentPaneDomain"),
     keybind({ mod.l, mod.s }, "&", act.CloseCurrentTab { confirm = true }),
 
+    -- Open tv grep in a new tab (never overrides existing tabs)
+    keybind(
+      { mod.l },
+      "f",
+      callback(function(window, pane)
+        local tab = window:mux_window():spawn_tab {
+          cwd = pane:get_current_working_dir(),
+          set_environment_variables = {
+            PATH = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+          },
+          args = { "/opt/homebrew/bin/tv", "zed-grep" },
+        }
+        tab:set_title "grep"
+      end)
+    ),
+
     -- Close current pane
     keybind({ mod.l }, "x", act.CloseCurrentPane { confirm = true }),
 

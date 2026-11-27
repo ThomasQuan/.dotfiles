@@ -17,14 +17,21 @@ echo "Setting MacOS defaults..."
 defaults write -g NSWindowShouldDragOnGesture -bool true
 defaults write -g NSAutomaticWindowAnimationsEnabled -bool false
 
-# Stow dotfiles
+# nvim config (submodule)
+git submodule update --init --recursive
+
+# Stow dotfiles (.zshrc and .gitconfig are machine-specific, see .stow-local-ignore)
 echo "Stowing dotfiles..."
 stow .
 
-# Fonts
-echo "Installing sketchybar-app-font..."
-curl -L https://github.com/kvndrsslr/sketchybar-app-font/releases/download/v2.0.32/sketchybar-app-font.ttf -o $HOME/Library/Fonts/sketchybar-app-font.ttf
+# Rebuild bat theme cache (soshoku-washi)
+bat cache --build
 
+# Bar + window borders (started by aerospace on launch too)
+brew services start felixkratz/formulae/sketchybar
+brew services start felixkratz/formulae/borders
+
+# Fonts
 echo "Installing sketchybar-app-font-bg..."
 # Define variables
 ZIP_URL="https://github.com/SoichiroYamane/sketchybar-app-font-bg/archive/refs/tags/v0.0.11.zip"

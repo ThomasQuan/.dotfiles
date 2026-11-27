@@ -2,4 +2,17 @@
 	name = Thomas Quan
 	email = dev.thomasquan@gmail.com
 [core]
-	editor = nvim 
+	editor = nvim
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[include]
+	path = ~/.config/delta/soshoku-washi.gitconfig
+[delta]
+	features = soshoku-washi
+	navigate = true
+	line-numbers = true
+[merge]
+	conflictstyle = zdiff3
+[include]
+	path = ~/.gitconfig.local

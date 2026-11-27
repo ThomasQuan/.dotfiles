@@ -1,0 +1,23 @@
+{
+  "name": "web",
+  "root": "~/Projects/web",
+  "keyPrefix": ",",
+  "scopes": [
+    {
+      "key": "s",
+      "label": "squad: external-stores-and-integrations",
+      "source": { "type": "claims", "team": "external-stores-and-integrations" },
+      "compact": "generalize"
+    },
+    {
+      "key": "t",
+      "label": "translations (all brands/locales)",
+      "include": ["app/translations/**"]
+    },
+    {
+      "key": "c",
+      "label": "claim config (.claim.json)",
+      "include": ["{.claim.json,**/.claim.json}"]
+    }
+  ]
+}
