@@ -124,6 +124,12 @@
   },
   "vim_mode": true,
   "agent_servers": {
+    "claude-acp": {
+      "type": "registry",
+      "default_config_options": {
+        "mode": "plan",
+      },
+    },
     "opencode": {
       "favorite_config_option_values": {
         "mode": ["plan"],
@@ -140,9 +146,9 @@
   "ui_font_size": 14.0,
   "buffer_font_size": 14.0,
   "theme": {
-    "mode": "system",
+    "mode": "dark",
     "light": "Soshoku Washi",
-    "dark": "Soshoku Washi",
+    "dark": "Soshoku Sumi",
   },
   "language_models": {
     "openai": {

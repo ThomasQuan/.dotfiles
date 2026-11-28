@@ -22,7 +22,7 @@ complete -o nospace -C /opt/homebrew/bin/terraform terraform
 show_file_or_dir_preview="if [ -d {} ]; then eza --tree --color=always {} | head -200; else bat -n --color=always --line-range :500 {}; fi"
 
 # ----- Bat (better cat) -----
-export BAT_THEME=soshoku-washi
+export BAT_THEME=soshoku-sumi
 alias cat=bat
 
 # ---- Eza (better ls) -----

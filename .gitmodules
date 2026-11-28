@@ -1,3 +1,6 @@
 [submodule ".config/nvim"]
 	path = .config/nvim
 	url = https://github.com/ThomasQuan/kickstart.nvim.git
+[submodule "extras/soshoku-washi"]
+	path = extras/soshoku-washi
+	url = https://github.com/ThomasQuan/Soshoku.git

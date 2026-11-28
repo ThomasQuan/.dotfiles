@@ -1,46 +1,43 @@
 local M = {}
 
--- Soshoku Washi (light): warm parchment and sumi ink.
--- Palette: docs/soshoku-washi.md
-local p = {
-  ground = "#DFD3BA", -- Soshoku: editor ground
-  chrome = "#D5C8AB", -- Usukō: tabs, chrome
-  menu = "#E8DEC8", -- Soshoku: menus and popovers
-  ink = "#2C2825", -- Sumi-iro: body text
-  muted = "#554D43", -- Hai-iro: comments, muted text
-  ash = "#6F675A", -- Hai-iro: line numbers
-  selection = "#CDB682", -- Kuchinashi
-  accent = "#913F2F", -- Bengara: cursor, links, active tab
-  border = "#C4B796",
-  indigo = "#2F5278", -- Ai: functions
-  verdigris = "#2F5E54", -- Rokushō: types
-  pine = "#425F2D", -- Matsuba: strings
-  ochre = "#7F5110", -- Kuchiba: numbers
-  plum = "#7A4A6E", -- Kakitsubata: escapes
+-- Soshoku: ink on paper for day and night reading.
+-- Palette and ports: https://github.com/ThomasQuan/Soshoku (docs/soshoku-washi.md)
+--   washi: warm parchment for daylight
+--   sumi:  ash-gray paper for a dim room
+local FLAVOR = "sumi"
+
+local flavors = {
+  washi = {
+    ground = "#DFD3BA", -- Soshoku: editor ground
+    chrome = "#D5C8AB", -- Usukō: tabs, chrome
+    menu = "#E8DEC8", -- Soshoku: menus and popovers
+    ink = "#2C2825", -- Sumi-iro: body text
+    muted = "#554D43", -- Hai-iro: comments, muted text
+    ash = "#6F675A", -- Usuzumi: line numbers
+    selection = "#CDB682", -- Kuchinashi
+    accent = "#913F2F", -- Bengara: cursor, links, active tab
+    border = "#C4B796",
+    -- black, red, green, yellow, blue, magenta, cyan, white
+    ansi = { "#2C2825", "#913F2F", "#425F2D", "#7F5110", "#2F5278", "#7A4A6E", "#2F5E54", "#6F675A" },
+    brights = { "#554D43", "#A83A2C", "#52743A", "#8F6220", "#3F6A97", "#8E5A82", "#3B7268", "#2C2825" },
+  },
+  sumi = {
+    ground = "#BDBAB3", -- ash-gray paper
+    chrome = "#B4B1AA",
+    menu = "#C6C3BC",
+    ink = "#1F1D1B", -- Sumi-iro, deepened for the darker page
+    muted = "#3D3B38", -- Hai-iro
+    ash = "#55524E", -- Usuzumi
+    selection = "#CAB98F", -- Kuchinashi, same luminance as the page
+    accent = "#6D3C33", -- Bengara
+    border = "#9B9891",
+    ansi = { "#1F1D1B", "#6D3C33", "#3D4E32", "#61431A", "#334B65", "#5D4056", "#314F49", "#55524E" },
+    brights = { "#3D3B38", "#84493E", "#4A5F3D", "#714F1E", "#38526F", "#724E69", "#3B6058", "#464441" },
+  },
 }
+local p = flavors[FLAVOR]
 
 M.apply_to_config = function(c)
-  local ansi = {
-    p.ink,
-    p.accent,
-    p.pine,
-    p.ochre,
-    p.indigo,
-    p.plum,
-    p.verdigris,
-    p.ash,
-  }
-  local brights = {
-    p.muted,
-    "#A83A2C",
-    "#52743A",
-    "#8F6220",
-    "#3F6A97",
-    "#8E5A82",
-    "#3B7268",
-    p.ink,
-  }
-
   c.colors = {
     foreground = p.ink,
     background = p.ground,
@@ -53,8 +50,8 @@ M.apply_to_config = function(c)
     split = p.border,
     visual_bell = p.selection,
     compose_cursor = p.accent,
-    ansi = ansi,
-    brights = brights,
+    ansi = p.ansi,
+    brights = p.brights,
     tab_bar = {
       background = p.chrome,
       active_tab = {

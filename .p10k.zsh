@@ -367,17 +367,17 @@
     if (( $1 )); then
       # Styling for up-to-date Git status.
       local       meta='%f'           # default foreground (ink)
-      local      clean='%F{#2C2825}'  # ink: branch name, max readability
-      local   modified='%F{#7F5110}'  # kuchiba ochre
-      local  untracked='%F{#476069}'  # slate
-      local conflicted='%F{#A83A2C}'  # error red
+      local      clean='%F{#1F1D1B}'  # ink: branch name, max readability
+      local   modified='%F{#61431A}'  # kuchiba ochre
+      local  untracked='%F{#3D4C51}'  # slate
+      local conflicted='%F{#76362E}'  # error red
     else
       # Styling for incomplete and stale Git status.
-      local       meta='%F{#6F675A}'  # warm ash: stale status
-      local      clean='%F{#6F675A}'
-      local   modified='%F{#6F675A}'
-      local  untracked='%F{#6F675A}'
-      local conflicted='%F{#6F675A}'
+      local       meta='%F{#55524E}'  # warm ash: stale status
+      local      clean='%F{#55524E}'
+      local   modified='%F{#55524E}'
+      local  untracked='%F{#55524E}'
+      local conflicted='%F{#55524E}'
     fi
 
     local res
@@ -1693,45 +1693,45 @@
   # really need it.
   typeset -g POWERLEVEL9K_DISABLE_HOT_RELOAD=true
 
-  #############################[ Soshoku Washi palette ]#####################################
-  # Hex values from docs/soshoku-washi.md. Truecolor, so the 256-color cube is bypassed.
-  typeset -g POWERLEVEL9K_RULER_FOREGROUND='#C4B796'
-  typeset -g POWERLEVEL9K_MULTILINE_FIRST_PROMPT_GAP_FOREGROUND='#C4B796'
+  #############################[ Soshoku Sumi palette ]#####################################
+  # Soshoku Sumi pigments (docs/soshoku-washi.md), readable on both Sumi and Washi. Truecolor, so the 256-color cube is bypassed.
+  typeset -g POWERLEVEL9K_RULER_FOREGROUND='#9B9891'
+  typeset -g POWERLEVEL9K_MULTILINE_FIRST_PROMPT_GAP_FOREGROUND='#9B9891'
 
   # Prompt symbol: Matsuba pine on success, error red on failure.
-  typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_{VIINS,VICMD,VIVIS,VIOWR}_FOREGROUND='#2C2825'
-  typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_{VIINS,VICMD,VIVIS,VIOWR}_FOREGROUND='#A83A2C'
+  typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_{VIINS,VICMD,VIVIS,VIOWR}_FOREGROUND='#1F1D1B'
+  typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_{VIINS,VICMD,VIVIS,VIOWR}_FOREGROUND='#76362E'
 
   # Directory: Ai indigo, anchors in Rokusho verdigris, shortened path in warm ash.
-  typeset -g POWERLEVEL9K_DIR_FOREGROUND='#2F5278'
-  typeset -g POWERLEVEL9K_DIR_SHORTENED_FOREGROUND='#6F675A'
-  typeset -g POWERLEVEL9K_DIR_ANCHOR_FOREGROUND='#2F5E54'
+  typeset -g POWERLEVEL9K_DIR_FOREGROUND='#334B65'
+  typeset -g POWERLEVEL9K_DIR_SHORTENED_FOREGROUND='#55524E'
+  typeset -g POWERLEVEL9K_DIR_ANCHOR_FOREGROUND='#314F49'
 
   # Git
-  typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#2C2825'
-  typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#2C2825'
-  typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#2C2825'
-  typeset -g POWERLEVEL9K_VCS_LOADING_FOREGROUND='#6F675A'
-  typeset -g POWERLEVEL9K_VCS_VISUAL_IDENTIFIER_COLOR='#2C2825'
+  typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#1F1D1B'
+  typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#1F1D1B'
+  typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#1F1D1B'
+  typeset -g POWERLEVEL9K_VCS_LOADING_FOREGROUND='#55524E'
+  typeset -g POWERLEVEL9K_VCS_VISUAL_IDENTIFIER_COLOR='#1F1D1B'
 
   # Status and timings
-  typeset -g POWERLEVEL9K_STATUS_OK_FOREGROUND='#2F5E54'
-  typeset -g POWERLEVEL9K_STATUS_OK_PIPE_FOREGROUND='#2F5E54'
-  typeset -g POWERLEVEL9K_STATUS_ERROR_FOREGROUND='#A83A2C'
-  typeset -g POWERLEVEL9K_STATUS_ERROR_SIGNAL_FOREGROUND='#A83A2C'
-  typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_FOREGROUND='#A83A2C'
-  typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#7F5110'
-  typeset -g POWERLEVEL9K_BACKGROUND_JOBS_FOREGROUND='#476069'
-  typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND='#7A4A6E'
-  typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_FOREGROUND='#7A4A6E'
-  typeset -g POWERLEVEL9K_CONTEXT_ROOT_FOREGROUND='#A83A2C'
-  typeset -g POWERLEVEL9K_DIRENV_FOREGROUND='#7F5110'
-  typeset -g POWERLEVEL9K_TODO_FOREGROUND='#7F5110'
-  typeset -g POWERLEVEL9K_TIMEWARRIOR_FOREGROUND='#7F5110'
-  typeset -g POWERLEVEL9K_TASKWARRIOR_FOREGROUND='#476069'
-  typeset -g POWERLEVEL9K_PER_DIRECTORY_HISTORY_LOCAL_FOREGROUND='#2F5278'
-  typeset -g POWERLEVEL9K_PER_DIRECTORY_HISTORY_GLOBAL_FOREGROUND='#6F675A'
-  typeset -g POWERLEVEL9K_TIME_FOREGROUND='#6F675A'
+  typeset -g POWERLEVEL9K_STATUS_OK_FOREGROUND='#314F49'
+  typeset -g POWERLEVEL9K_STATUS_OK_PIPE_FOREGROUND='#314F49'
+  typeset -g POWERLEVEL9K_STATUS_ERROR_FOREGROUND='#76362E'
+  typeset -g POWERLEVEL9K_STATUS_ERROR_SIGNAL_FOREGROUND='#76362E'
+  typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_FOREGROUND='#76362E'
+  typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#61431A'
+  typeset -g POWERLEVEL9K_BACKGROUND_JOBS_FOREGROUND='#3D4C51'
+  typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND='#5D4056'
+  typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_FOREGROUND='#5D4056'
+  typeset -g POWERLEVEL9K_CONTEXT_ROOT_FOREGROUND='#76362E'
+  typeset -g POWERLEVEL9K_DIRENV_FOREGROUND='#61431A'
+  typeset -g POWERLEVEL9K_TODO_FOREGROUND='#61431A'
+  typeset -g POWERLEVEL9K_TIMEWARRIOR_FOREGROUND='#61431A'
+  typeset -g POWERLEVEL9K_TASKWARRIOR_FOREGROUND='#3D4C51'
+  typeset -g POWERLEVEL9K_PER_DIRECTORY_HISTORY_LOCAL_FOREGROUND='#334B65'
+  typeset -g POWERLEVEL9K_PER_DIRECTORY_HISTORY_GLOBAL_FOREGROUND='#55524E'
+  typeset -g POWERLEVEL9K_TIME_FOREGROUND='#55524E'
 
   # Version managers and clouds: one quiet slate so the prompt stays calm.
   () {
@@ -1740,7 +1740,7 @@
       luaenv jenv plenv perlbrew phpenv scalaenv haskell_stack kubecontext terraform aws \
       aws_eb_env azure gcloud google_app_cred toolbox nordvpn ranger nnn lf xplr vim_shell \
       midnight_commander nix_shell chezmoi_shell; do
-      typeset -g "POWERLEVEL9K_${(U)seg}_FOREGROUND=#476069"
+      typeset -g "POWERLEVEL9K_${(U)seg}_FOREGROUND=#3D4C51"
     done
   }
 

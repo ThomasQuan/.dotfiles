@@ -1,10 +1,10 @@
-# Soshoku Washi: A Day-and-Night Reading Palette
+# Soshoku: A Day-and-Night Reading Palette
 
 Nov 27, 2026 · @Thomas Quan
 
 ## The pitch
 
-Soshoku Washi is one warm-parchment theme that stays readable from a sunlit window to a dim bedroom, so you don't have to fall back on dark mode every evening. It sets soft sumi-ink text (#2C2825) on an unbleached washi ground (#DFD3BA) and colors code with traditional Japanese pigments instead of neon. Body text measures 9.9:1 against the ground, and every code color that carries meaning clears the 4.5:1 accessibility minimum.
+Soshoku is a pair of ink-on-paper themes that keeps you reading from a sunlit window to a lights-off bedroom without ever switching to dark mode. By day, Washi sets soft sumi-ink text (#2C2825) on an unbleached washi ground (#DFD3BA). At night, Sumi swaps in the same page with the lamp turned down: ash-gray paper (#BDBAB3) that gives off a third less light than the day editor, with deeper ink (#1F1D1B) to match. Both color code with traditional Japanese pigments instead of neon. Body text measures 9.9:1 by day and 8.7:1 at night, and every code color that carries meaning clears the 4.5:1 accessibility minimum in both.
 
 ## The problem
 
@@ -87,6 +87,58 @@ Code is colored with traditional Japanese pigment hues, each darkened until it r
 
 One deliberate exception: inline predictions are drawn fainter (3.76:1) so they read as suggestions, not code.
 
+## Sumi: the lights-off variant
+
+In daylight the washi ground works as intended, but with the room lights off it is still the brightest thing in view. Sumi keeps the ink-on-paper idea and turns the page down instead of inverting it.
+
+**What changed and why**
+
+- **Less light.** The editor ground drops to a relative luminance of 0.49, which is 33% below the shipped day editor (#E8DEC8, 0.74), 25% below the day ground (#DFD3BA, 0.66) and 51% below white.
+- **Less yellow.** Kept at full warmth, the cream "glowed" at night. The ground is near-neutral with only a faint warm tint, so it reads like ash-toned paper rather than lit parchment.
+- **Warm interaction tones.** Selection, drag-and-drop and hover keep the day theme's cream (a dimmed Kuchinashi), so a selected or dragged line reads as warm highlight on gray paper instead of gray on gray. The selection is set to the same luminance as the page and differs by hue alone, like a highlighter stroke. A darker selection would push code colors below Zed's minimum highlight contrast (APCA Lc 45), and Zed then repaints that text in a lighter color.
+- **Deeper ink.** Body text moves from #2C2825 to #1F1D1B to hold contrast on the darker page.
+- **Same pigments, quieter.** Every code role keeps its pigment hue, saturation is reduced by a quarter so colors don't clash with the gray, and each one is darkened until it clears 4.5:1.
+
+**Palette** (contrast against the editor ground #BDBAB3 unless noted)
+
+| Role | Washi hex | Sumi hex | Contrast |
+| --- | --- | --- | --- |
+| Editor background | #E8DEC8 | #BDBAB3 | n/a |
+| Chrome (sidebar, tabs, status bar) | #DFD3BA | #B4B1AA | 7.85:1 for text |
+| Menus and popovers | #EEE6D3 | #C6C3BC | n/a |
+| Active line | #DDD1B6 | #B6B3AC | n/a |
+| Body text | #2C2825 | #1F1D1B | 8.67:1 |
+| Muted text, comments | #5F574D | #3D3B38 | 5.76:1 (5.21:1 on chrome) |
+| Line numbers, predictions | #7A7164 | #55524E | 4.01:1 |
+| Selection, drag and drop, highlights | #D8C39E | #CAB98F | 8.68:1 for text |
+| Hover / pressed (lists, tabs, buttons) | #D5C8AB / #CBBD9E | #B4AA96 / #AC9F88 | n/a |
+| Borders | #C4B796 | #9B9891 | n/a |
+| Accent, cursor, links | #9E4737 | #6D3C33 | 4.62:1 |
+
+**Syntax colors**
+
+| Code role | Pigment | Hex | Contrast |
+| --- | --- | --- | --- |
+| Variables, plain text | Sumi-iro (ink) | #1F1D1B | 8.67:1 |
+| Comments (italic) | Hai-iro (warm ash) | #3D3B38 | 5.76:1 |
+| Operators, punctuation | Warm ink | #464441 | 5.01:1 |
+| Numbers, attributes | Kuchiba (fallen-leaf ochre) | #61431A | 4.66:1 |
+| Keywords | Fuji (wisteria) | #514363 | 4.65:1 |
+| Escapes, special variables, preprocessor | Kakitsubata (iris plum) | #5D4056 | 4.65:1 |
+| Functions, constructors, links | Ai (indigo) | #334B65 | 4.64:1 |
+| Strings | Matsuba (pine) | #3D4E32 | 4.64:1 |
+| Constants, booleans, tags, headings | Bengara (iron oxide red) | #6D3C33 | 4.62:1 |
+| Types, enums, regex | Rokushō (verdigris) | #314F49 | 4.62:1 |
+| Properties | Slate | #3D4C51 | 4.61:1 |
+
+**What was tried and set aside**
+
+- **Dusk (half-desaturated cream, #C2B9A8).** Same brightness as Sumi but keeping half the warmth. It still read as yellow at night.
+- **Hanshi (e-ink page, #C8C5BE).** A near-monochrome paper-and-ink look modeled on e-readers and manga pages. Calm, but with the pigments reduced to tints, code roles were too hard to tell apart.
+- **Three dark grounds from traditional darks:** Keshizumi (消炭, soft charcoal #242220), Kon (紺, muted indigo #1D2130) and Kurotobi (黒鳶, smoky red-brown #2A221F), each with warm Kinari text at about 10.8:1. All readable, but a dimmed page fit the pitch better than switching to a dark theme.
+
+The trade-off to accept: on a darker page every pigment has to be deeper to hold 4.5:1, so code colors are a little muddier than by day.
+
 ## How we got here
 
 The palette came out of five steps, and each one traces back to a specific decision.
@@ -96,6 +148,7 @@ The palette came out of five steps, and each one traces back to a specific decis
 3. **New direction.** Set Kanagawa aside and rebuilt around the research palette: Soshoku ground, Sumi-iro ink, Usukō chrome, Bengara accent, with code colored in traditional pigments.
 4. **Measured, not guessed.** Calculated contrast ratios for every text and syntax color, then darkened comments, muted text, ochre, slate and others until each cleared 4.5:1.
 5. **Deeper ground.** Preferred #DFD3BA over the research's #E8DEC8, so chrome, selection and borders moved down with it and the reds, greens, teals and ash tones were deepened to hold contrast.
+6. **A night page.** Tested the day theme with the lights off, then compared a warm and a gray dimmed page, an e-ink page and three traditional dark grounds side by side. The gray dimmed page won and became the second theme, Sumi. It was developed as "Dusk Gray" and renamed so the pair reads as paper (Washi) and ink (Sumi).
 
 ## What the research supports
 
@@ -116,15 +169,27 @@ What stands on solid ground: no pure white or pure black, a warm matte ground, m
 
 ## Using it
 
-Soshoku Washi ships as one Zed theme file, soshoku-washi.json, registered as a light theme named "Soshoku Washi". It covers the editor, panels, tabs, status bar, terminal colors, collaborator cursors and every syntax role in this document.
+Soshoku ships as one Zed theme file, soshoku.json, holding two light themes: "Soshoku Washi" for daylight and "Soshoku Sumi" for dim rooms. Ports for VS Code and WezTerm, and a live palette preview, live at https://github.com/ThomasQuan/Soshoku. Both cover the editor, panels, tabs, status bar, terminal colors, collaborator cursors and every syntax role in this document.
 
-To try it, copy the file into \~/.config/zed/themes/, open the theme selector from the command palette and pick Soshoku Washi. Zed reloads theme files on save, so edits to the JSON show up live.
+To try them, copy soshoku.json into \~/.config/zed/themes/, open the theme selector from the command palette and pick either one. Zed reloads theme files on save, so edits to the JSON show up live.
+
+To switch automatically, map the pair to macOS appearance in Zed's settings. When the system turns dark in the evening, Zed moves to Sumi:
+
+```json
+"theme": {
+  "mode": "system",
+  "light": "Soshoku Washi",
+  "dark": "Soshoku Sumi"
+}
+```
 
 ## Next steps
 
-Four things would firm up the pitch before it goes in front of anyone.
+Six things would firm up the pitch before it goes in front of anyone.
 
 - [ ] Confirm the Soshoku and Kuchinashi names against a Japanese color reference.
 - [ ] Test the theme in direct daylight and in a dim room, and note any color that feels off.
 - [ ] Check that the chrome (#D5C8AB) still separates clearly from the editor (#DFD3BA).
 - [ ] Decide whether selections need to be stronger than #CDB682 on the editor ground.
+- [ ] Sync the day theme JSON with this doc. The shipped file still uses the earlier values (editor #E8DEC8, Bengara #9E4737, comments #5F574D, strings #4C6A3A), and Sumi was derived from those.
+- [ ] Check that Sumi's chrome (#B4B1AA) separates from its editor (#BDBAB3) in a dark room.

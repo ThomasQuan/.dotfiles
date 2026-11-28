@@ -7,9 +7,9 @@
 [interactive]
 	diffFilter = delta --color-only
 [include]
-	path = ~/.config/delta/soshoku-washi.gitconfig
+	path = ~/.config/delta/soshoku-sumi.gitconfig
 [delta]
-	features = soshoku-washi
+	features = soshoku-sumi
 	navigate = true
 	line-numbers = true
 [merge]

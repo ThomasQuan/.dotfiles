@@ -24,7 +24,7 @@ git submodule update --init --recursive
 echo "Stowing dotfiles..."
 stow .
 
-# Rebuild bat theme cache (soshoku-washi)
+# Rebuild bat theme cache (soshoku-sumi, soshoku-washi)
 bat cache --build
 
 # Window borders
