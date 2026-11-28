@@ -6,29 +6,29 @@
 <key>settings</key>
 <array>
 <dict><key>settings</key><dict>
-<key>background</key><string>#E8DEC8</string><key>foreground</key><string>#2C2825</string><key>caret</key><string>#9E4737</string><key>selection</key><string>#D8C39E</string><key>lineHighlight</key><string>#DDD1B6</string><key>gutterForeground</key><string>#7A7164</string><key>invisibles</key><string>#968C7B</string>
+<key>background</key><string>#DFD3BA</string><key>foreground</key><string>#2C2825</string><key>caret</key><string>#913F2F</string><key>selection</key><string>#CDB682</string><key>lineHighlight</key><string>#D9CDB2</string><key>gutterForeground</key><string>#6F675A</string><key>invisibles</key><string>#8A8172</string>
 </dict></dict>
-<dict><key>name</key><string>Comment</string><key>scope</key><string>comment</string><key>settings</key><dict><key>foreground</key><string>#5F574D</string><key>fontStyle</key><string>italic</string></dict></dict>
-<dict><key>name</key><string>String</string><key>scope</key><string>string</string><key>settings</key><dict><key>foreground</key><string>#4C6A3A</string></dict></dict>
+<dict><key>name</key><string>Comment</string><key>scope</key><string>comment</string><key>settings</key><dict><key>foreground</key><string>#554D43</string><key>fontStyle</key><string>italic</string></dict></dict>
+<dict><key>name</key><string>String</string><key>scope</key><string>string</string><key>settings</key><dict><key>foreground</key><string>#425F2D</string></dict></dict>
 <dict><key>name</key><string>Escape</string><key>scope</key><string>constant.character.escape, string.regexp</string><key>settings</key><dict><key>foreground</key><string>#7A4A6E</string></dict></dict>
 <dict><key>name</key><string>Number</string><key>scope</key><string>constant.numeric</string><key>settings</key><dict><key>foreground</key><string>#7F5110</string></dict></dict>
-<dict><key>name</key><string>Constant</string><key>scope</key><string>constant, constant.language, support.constant</string><key>settings</key><dict><key>foreground</key><string>#9E4737</string></dict></dict>
+<dict><key>name</key><string>Constant</string><key>scope</key><string>constant, constant.language, support.constant</string><key>settings</key><dict><key>foreground</key><string>#913F2F</string></dict></dict>
 <dict><key>name</key><string>Keyword</string><key>scope</key><string>keyword, storage, storage.type, storage.modifier</string><key>settings</key><dict><key>foreground</key><string>#5F4A7C</string></dict></dict>
 <dict><key>name</key><string>Operator</string><key>scope</key><string>keyword.operator, punctuation</string><key>settings</key><dict><key>foreground</key><string>#5A5148</string></dict></dict>
 <dict><key>name</key><string>Function</string><key>scope</key><string>entity.name.function, support.function, meta.function-call</string><key>settings</key><dict><key>foreground</key><string>#2F5278</string></dict></dict>
-<dict><key>name</key><string>Type</string><key>scope</key><string>entity.name.type, entity.name.class, support.type, support.class</string><key>settings</key><dict><key>foreground</key><string>#35665C</string></dict></dict>
+<dict><key>name</key><string>Type</string><key>scope</key><string>entity.name.type, entity.name.class, support.type, support.class</string><key>settings</key><dict><key>foreground</key><string>#2F5E54</string></dict></dict>
 <dict><key>name</key><string>Variable</string><key>scope</key><string>variable, variable.parameter</string><key>settings</key><dict><key>foreground</key><string>#2C2825</string></dict></dict>
 <dict><key>name</key><string>Special var</string><key>scope</key><string>variable.language</string><key>settings</key><dict><key>foreground</key><string>#7A4A6E</string></dict></dict>
 <dict><key>name</key><string>Property</string><key>scope</key><string>variable.other.property, meta.object-literal.key, support.type.property-name</string><key>settings</key><dict><key>foreground</key><string>#476069</string></dict></dict>
-<dict><key>name</key><string>Tag</string><key>scope</key><string>entity.name.tag</string><key>settings</key><dict><key>foreground</key><string>#9E4737</string></dict></dict>
+<dict><key>name</key><string>Tag</string><key>scope</key><string>entity.name.tag</string><key>settings</key><dict><key>foreground</key><string>#913F2F</string></dict></dict>
 <dict><key>name</key><string>Attribute</string><key>scope</key><string>entity.other.attribute-name</string><key>settings</key><dict><key>foreground</key><string>#7F5110</string></dict></dict>
 <dict><key>name</key><string>Preproc</string><key>scope</key><string>meta.preprocessor, keyword.control.import</string><key>settings</key><dict><key>foreground</key><string>#7A4A6E</string></dict></dict>
-<dict><key>name</key><string>Heading</string><key>scope</key><string>markup.heading, entity.name.section</string><key>settings</key><dict><key>foreground</key><string>#9E4737</string><key>fontStyle</key><string>bold</string></dict></dict>
+<dict><key>name</key><string>Heading</string><key>scope</key><string>markup.heading, entity.name.section</string><key>settings</key><dict><key>foreground</key><string>#913F2F</string><key>fontStyle</key><string>bold</string></dict></dict>
 <dict><key>name</key><string>Bold</string><key>scope</key><string>markup.bold</string><key>settings</key><dict><key>foreground</key><string>#2C2825</string><key>fontStyle</key><string>bold</string></dict></dict>
 <dict><key>name</key><string>Italic</string><key>scope</key><string>markup.italic</string><key>settings</key><dict><key>foreground</key><string>#2C2825</string><key>fontStyle</key><string>italic</string></dict></dict>
 <dict><key>name</key><string>Link</string><key>scope</key><string>markup.underline.link</string><key>settings</key><dict><key>foreground</key><string>#2F5278</string><key>fontStyle</key><string>underline</string></dict></dict>
-<dict><key>name</key><string>Raw</string><key>scope</key><string>markup.raw</string><key>settings</key><dict><key>foreground</key><string>#4C6A3A</string></dict></dict>
-<dict><key>name</key><string>Inserted</string><key>scope</key><string>markup.inserted</string><key>settings</key><dict><key>foreground</key><string>#4C6A3A</string></dict></dict>
+<dict><key>name</key><string>Raw</string><key>scope</key><string>markup.raw</string><key>settings</key><dict><key>foreground</key><string>#425F2D</string></dict></dict>
+<dict><key>name</key><string>Inserted</string><key>scope</key><string>markup.inserted</string><key>settings</key><dict><key>foreground</key><string>#425F2D</string></dict></dict>
 <dict><key>name</key><string>Deleted</string><key>scope</key><string>markup.deleted</string><key>settings</key><dict><key>foreground</key><string>#A83A2C</string></dict></dict>
 <dict><key>name</key><string>Changed</string><key>scope</key><string>markup.changed</string><key>settings</key><dict><key>foreground</key><string>#7F5110</string></dict></dict>
 <dict><key>name</key><string>Invalid</string><key>scope</key><string>invalid</string><key>settings</key><dict><key>foreground</key><string>#A83A2C</string></dict></dict>

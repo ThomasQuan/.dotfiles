@@ -12,27 +12,15 @@ config-version = 2
 # Available commands: https://nikitabobko.github.io/AeroSpace/commands
 after-login-command = []
 
-# Start sketchybar and JankyBorders (borders reads ~/.config/borders/bordersrc)
-after-startup-command = [
-  'exec-and-forget /opt/homebrew/bin/sketchybar',
-  'exec-and-forget /opt/homebrew/bin/borders',
-]
-
-# Notify sketchybar about workspace change
-exec-on-workspace-change = [
-  '/bin/bash',
-  '-c',
-  '/opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE PREV_WORKSPACE=$AEROSPACE_PREV_WORKSPACE',
-]
-
-# Notify sketchybar about focus change
-on-focus-changed = [
-  'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_focus_change',
-]
-
 
 # Start AeroSpace at login
 start-at-login = true
+
+
+# Launch JankyBorders (reads ~/.config/borders/bordersrc)
+after-startup-command = [
+  'exec-and-forget /opt/homebrew/bin/borders',
+]
 
 # Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
 enable-normalization-flatten-containers = true
@@ -73,7 +61,7 @@ inner.horizontal = 5
 inner.vertical = 5
 outer.left = 5
 outer.bottom = 5
-outer.top = 42 # room for sketchybar
+outer.top = 5
 outer.right = 5
 
 # Workspaces 1-5 are pinned to the main (external) monitor.

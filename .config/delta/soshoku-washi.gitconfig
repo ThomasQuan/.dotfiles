@@ -1,19 +1,19 @@
 [delta "soshoku-washi"]
 	light = true
 	syntax-theme = soshoku-washi
-	blame-palette = "#E8DEC8 #DFD3BA #EEE6D3 #D5C8AB"
-	commit-decoration-style = "#7A7164" bold box ul
-	file-decoration-style = "#7A7164"
+	blame-palette = "#DFD3BA #DFD3BA #E8DEC8 #D5C8AB"
+	commit-decoration-style = "#6F675A" bold box ul
+	file-decoration-style = "#6F675A"
 	file-style = "#2C2825"
 	hunk-header-decoration-style = "#C4B796" box ul
 	hunk-header-file-style = bold
-	hunk-header-line-number-style = bold "#5F574D"
+	hunk-header-line-number-style = bold "#554D43"
 	hunk-header-style = file line-number syntax
-	line-numbers-left-style = "#7A7164"
+	line-numbers-left-style = "#6F675A"
 	line-numbers-minus-style = bold "#A83A2C"
-	line-numbers-plus-style = bold "#4C6A3A"
-	line-numbers-right-style = "#7A7164"
-	line-numbers-zero-style = "#968C7B"
+	line-numbers-plus-style = bold "#425F2D"
+	line-numbers-right-style = "#6F675A"
+	line-numbers-zero-style = "#8A8172"
 	minus-emph-style = bold syntax "#E3B4A6"
 	minus-style = syntax "#EBCFBF"
 	plus-emph-style = bold syntax "#C3CDA8"

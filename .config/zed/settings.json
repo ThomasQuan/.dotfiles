@@ -131,7 +131,7 @@
       "default_config_options": {
         "mode": "build",
         "effort": "medium",
-        "model": "ai-model-router/Claude Opus 5.5",
+        "model": "ai-model-router/DeepSeek V4 Pro",
       },
       "type": "registry",
     },

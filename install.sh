@@ -27,24 +27,8 @@ stow .
 # Rebuild bat theme cache (soshoku-washi)
 bat cache --build
 
-# Bar + window borders (started by aerospace on launch too)
-brew services start felixkratz/formulae/sketchybar
+# Window borders
 brew services start felixkratz/formulae/borders
-
-# Fonts
-echo "Installing sketchybar-app-font-bg..."
-# Define variables
-ZIP_URL="https://github.com/SoichiroYamane/sketchybar-app-font-bg/archive/refs/tags/v0.0.11.zip"
-ZIP_FILE="$HOME/Downloads/sketchybar-app-font-bg.zip"
-EXTRACT_DIR="$HOME/Downloads/sketchybar-app-font-bg-0.0.11"
-
-# Download, unzip, install, and clean up
-curl -L $ZIP_URL -o $ZIP_FILE && \
-unzip $ZIP_FILE -d $HOME/Downloads && \
-cd $EXTRACT_DIR && \
-pnpm install && \
-pnpm run build:install && \
-rm -rf $ZIP_FILE $EXTRACT_DIR
 
 # Reload shell
 echo "Reloading shell..."

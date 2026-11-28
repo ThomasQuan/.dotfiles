@@ -6,7 +6,7 @@ options=(
   order=above
   width=4.0
   hidpi=on
-  active_color=0xff9E4737
+  active_color=0xff913F2F
   inactive_color=0xffC4B796
 )
 
