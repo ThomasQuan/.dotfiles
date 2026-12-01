@@ -4,7 +4,7 @@ Nov 27, 2026 · @Thomas Quan
 
 ## The pitch
 
-Soshoku is a pair of ink-on-paper themes that keeps you reading from a sunlit window to a lights-off bedroom without ever switching to dark mode. By day, Washi sets soft sumi-ink text (#2C2825) on an unbleached washi ground (#DFD3BA). At night, Sumi swaps in the same page with the lamp turned down: ash-gray paper (#BDBAB3) that gives off a third less light than the day editor, with deeper ink (#1F1D1B) to match. Both color code with traditional Japanese pigments instead of neon. Body text measures 9.9:1 by day and 8.7:1 at night, and every code color that carries meaning clears the 4.5:1 accessibility minimum in both.
+Soshoku is a pair of ink-on-paper themes that keeps you reading from a sunlit window to a lights-off bedroom without ever switching to dark mode. By day, Washi sets soft sumi-ink text (#2C2825) on an unbleached washi ground (#DFD3BA). At night, Sumi swaps in the same page with the lamp turned down: ash-gray paper (#BDBAB3) that gives off a third less light than the day editor, with brighter ink (#403C37) to match. Both color code with traditional Japanese pigments instead of neon. Body text measures 9.9:1 by day and 5.7:1 at night, and every code color that carries meaning clears the 4.5:1 accessibility minimum in Washi (Sumi brightens them to ~3.5:1 for dim-room readability).
 
 ## The problem
 
@@ -96,8 +96,8 @@ In daylight the washi ground works as intended, but with the room lights off it 
 - **Less light.** The editor ground drops to a relative luminance of 0.49, which is 33% below the shipped day editor (#E8DEC8, 0.74), 25% below the day ground (#DFD3BA, 0.66) and 51% below white.
 - **Less yellow.** Kept at full warmth, the cream "glowed" at night. The ground is near-neutral with only a faint warm tint, so it reads like ash-toned paper rather than lit parchment.
 - **Warm interaction tones.** Selection, drag-and-drop and hover keep the day theme's cream (a dimmed Kuchinashi), so a selected or dragged line reads as warm highlight on gray paper instead of gray on gray. The selection is set to the same luminance as the page and differs by hue alone, like a highlighter stroke. A darker selection would push code colors below Zed's minimum highlight contrast (APCA Lc 45), and Zed then repaints that text in a lighter color.
-- **Deeper ink.** Body text moves from #2C2825 to #1F1D1B to hold contrast on the darker page.
-- **Same pigments, quieter.** Every code role keeps its pigment hue, saturation is reduced by a quarter so colors don't clash with the gray, and each one is darkened until it clears 4.5:1.
+- **Brighter ink.** Body text moves from #2C2825 to #403C37 so identifiers stay readable against the dimmed page.
+- **Same pigments, brighter.** Every code role keeps its pigment hue but brightens toward the day palette (~3.5:1), so colors read clearly on the gray instead of going muddy.
 
 **Palette** (contrast against the editor ground #BDBAB3 unless noted)
 
@@ -107,7 +107,7 @@ In daylight the washi ground works as intended, but with the room lights off it 
 | Chrome (sidebar, tabs, status bar) | #DFD3BA | #B4B1AA | 7.85:1 for text |
 | Menus and popovers | #EEE6D3 | #C6C3BC | n/a |
 | Active line | #DDD1B6 | #B6B3AC | n/a |
-| Body text | #2C2825 | #1F1D1B | 8.67:1 |
+| Body text | #2C2825 | #403C37 | 5.65:1 |
 | Muted text, comments | #5F574D | #3D3B38 | 5.76:1 (5.21:1 on chrome) |
 | Line numbers, predictions | #7A7164 | #55524E | 4.01:1 |
 | Selection, drag and drop, highlights | #D8C39E | #CAB98F | 8.68:1 for text |
@@ -119,17 +119,17 @@ In daylight the washi ground works as intended, but with the room lights off it 
 
 | Code role | Pigment | Hex | Contrast |
 | --- | --- | --- | --- |
-| Variables, plain text | Sumi-iro (ink) | #1F1D1B | 8.67:1 |
+| Variables, plain text | Sumi-iro (ink) | #403C37 | 5.65:1 |
 | Comments (italic) | Hai-iro (warm ash) | #3D3B38 | 5.76:1 |
-| Operators, punctuation | Warm ink | #464441 | 5.01:1 |
-| Numbers, attributes | Kuchiba (fallen-leaf ochre) | #61431A | 4.66:1 |
-| Keywords | Fuji (wisteria) | #514363 | 4.65:1 |
-| Escapes, special variables, preprocessor | Kakitsubata (iris plum) | #5D4056 | 4.65:1 |
-| Functions, constructors, links | Ai (indigo) | #334B65 | 4.64:1 |
-| Strings | Matsuba (pine) | #3D4E32 | 4.64:1 |
-| Constants, booleans, tags, headings | Bengara (iron oxide red) | #6D3C33 | 4.62:1 |
-| Types, enums, regex | Rokushō (verdigris) | #314F49 | 4.62:1 |
-| Properties | Slate | #3D4C51 | 4.61:1 |
+| Operators, punctuation | Warm ink | #565350 | 3.94:1 |
+| Numbers, attributes | Kuchiba (fallen-leaf ochre) | #7F5110 | 3.51:1 |
+| Keywords | Fuji (wisteria) | #675087 | 3.53:1 |
+| Escapes, special variables, preprocessor | Kakitsubata (iris plum) | #7C4B6F | 3.50:1 |
+| Functions, constructors, links | Ai (indigo) | #365D89 | 3.51:1 |
+| Strings | Matsuba (pine) | #476236 | 3.53:1 |
+| Constants, booleans, tags, headings | Bengara (iron oxide red) | #944234 | 3.51:1 |
+| Types, enums, regex | Rokushō (verdigris) | #34635A | 3.52:1 |
+| Properties | Slate | #465F67 | 3.50:1 |
 
 **What was tried and set aside**
 
@@ -137,7 +137,7 @@ In daylight the washi ground works as intended, but with the room lights off it 
 - **Hanshi (e-ink page, #C8C5BE).** A near-monochrome paper-and-ink look modeled on e-readers and manga pages. Calm, but with the pigments reduced to tints, code roles were too hard to tell apart.
 - **Three dark grounds from traditional darks:** Keshizumi (消炭, soft charcoal #242220), Kon (紺, muted indigo #1D2130) and Kurotobi (黒鳶, smoky red-brown #2A221F), each with warm Kinari text at about 10.8:1. All readable, but a dimmed page fit the pitch better than switching to a dark theme.
 
-The trade-off to accept: on a darker page every pigment has to be deeper to hold 4.5:1, so code colors are a little muddier than by day.
+The trade-off to accept: brightening the pigments on the gray page relaxes their contrast to ~3.5:1, trading the strict 4.5:1 floor for colors that read clearly in dim light.
 
 ## How we got here
 
