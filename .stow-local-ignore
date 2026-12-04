@@ -7,7 +7,6 @@
 ^/install\.sh
 ^/Brewfile
 ^/extras
-^/\.zshrc$
 ^/\.gitconfig$
 ^/docs
 ^/\.config/nvim
