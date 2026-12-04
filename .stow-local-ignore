@@ -10,3 +10,5 @@
 ^/\.zshrc$
 ^/\.gitconfig$
 ^/docs
+^/\.config/nvim
+^/\.claude

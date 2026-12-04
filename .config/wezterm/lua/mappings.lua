@@ -45,9 +45,9 @@ local keys = function()
         local tab = window:mux_window():spawn_tab {
           cwd = pane:get_current_working_dir(),
           set_environment_variables = {
-            PATH = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+            PATH = "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
           },
-          args = { "/opt/homebrew/bin/tv", "zed-grep" },
+          args = { "tv", "zed-grep" },
         }
         tab:set_title "grep"
       end)

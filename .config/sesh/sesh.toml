@@ -1,4 +1,3 @@
-import = [ "~/.config/sesh/spp.toml"]
 
 blacklist = [
   "^scratch$",
@@ -7,6 +6,6 @@ blacklist = [
 
 [[session]]
 name = "dots"
-path = "~/dots"
+path = "~/.dotfiles"
 startup_command = "nvim"
 

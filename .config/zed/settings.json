@@ -58,7 +58,7 @@
     "font_size": 16.0,
     "shell": {
       "with_arguments": {
-        "program": "/opt/homebrew/bin/zsh",
+        "program": "/usr/bin/zsh",
         "args": ["--login"],
       },
     },

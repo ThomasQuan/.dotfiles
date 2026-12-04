@@ -64,7 +64,7 @@
     "command": "tmux new-session -A -s zed-grep 'tv zed-grep'",
     "shell": {
       "with_arguments": {
-        "program": "/opt/homebrew/bin/zsh",
+        "program": "/usr/bin/zsh",
         "args": ["--login"],
       },
     },
