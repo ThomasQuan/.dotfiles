@@ -4,4 +4,6 @@
 .claude/skills/synced/
 .config/gh/
 .config/github-copilot/
-.config/opencode/
+.config/opencode/*
+!.config/opencode/agents/
+!.config/opencode/commands/
