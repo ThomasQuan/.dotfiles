@@ -4,7 +4,8 @@ local M = {}
 -- Palette and ports: https://github.com/ThomasQuan/Soshoku (docs/soshoku-washi.md)
 --   washi: warm parchment for daylight
 --   sumi:  ash-gray paper for a dim room
-local FLAVOR = "sumi"
+--   ryu:   Kanagawa Dragon grounds with Soshoku ink
+local FLAVOR = "ryu"
 
 local flavors = {
   washi = {
@@ -33,6 +34,19 @@ local flavors = {
     border = "#9B9891",
     ansi = { "#1F1D1B", "#6D3C33", "#3D4E32", "#61431A", "#334B65", "#5D4056", "#314F49", "#55524E" },
     brights = { "#3D3B38", "#84493E", "#4A5F3D", "#714F1E", "#38526F", "#724E69", "#3B6058", "#464441" },
+  },
+  ryu = {
+    ground = "#181616", -- Kanagawa Dragon ground
+    chrome = "#12120f",
+    menu = "#1d1c19",
+    ink = "#E6E1D6", -- Soshoku body text
+    muted = "#9A948C", -- Hai-iro
+    ash = "#807870", -- Usuzumi
+    selection = "#393836", -- Kuchinashi
+    accent = "#F66151", -- Bengara: cursor, links, active tab
+    border = "#393836",
+    ansi = { "#0d0c0c", "#c4746e", "#8a9a7b", "#c4b28a", "#8ba4b0", "#a292a3", "#8ea4a2", "#c5c9c5" },
+    brights = { "#a6a69c", "#e46876", "#87a987", "#e6c384", "#7fb4ca", "#938aa9", "#7aa89f", "#c5c9c5" },
   },
 }
 local p = flavors[FLAVOR]
