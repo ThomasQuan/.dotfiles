@@ -16,7 +16,7 @@
   },
   "markdown_preview": {
     "heading_font_weight": 500.0,
-    "font_size": 14.0,
+    "font_size": 16.0,
     "font_family": "FiraCode Nerd Font",
     "code_font_family": "FiraCode Nerd Font",
   },
@@ -29,15 +29,15 @@
     "inline_blame": {
       "show_commit_summary": false,
     },
-    "diff_base": "default_branch",
+    "diff_base": "head",
     "hunk_style": "staged_hollow",
     "disable_git": false,
   },
   "title_bar": {},
   "lsp_results_location": "picker",
   "diff_view_style": "unified",
-  "agent_buffer_font_size": 14.0,
-  "agent_ui_font_size": 14.0,
+  "agent_buffer_font_size": 16.0,
+  "agent_ui_font_size": 16.0,
   "agent_ui_font_family": "FiraCode Nerd Font",
   "agent_buffer_font_family": "FiraCode Nerd Font",
   "buffer_font_weight": 450.0,
@@ -55,7 +55,7 @@
   "terminal": {
     "font_weight": 450.0,
     "font_family": "FiraCode Nerd Font",
-    "font_size": 14.0,
+    "font_size": 16.0,
     "shell": {
       "with_arguments": {
         "program": "/opt/homebrew/bin/zsh",
@@ -137,16 +137,16 @@
       "default_config_options": {
         "mode": "build",
         "effort": "medium",
-        "model": "ai-model-router/DeepSeek V4 Pro",
+        "model": "ai-model-router/DeepSeek V4.1 Flash",
       },
       "type": "registry",
     },
   },
   "base_keymap": "Zed",
-  "ui_font_size": 14.0,
-  "buffer_font_size": 14.0,
+  "ui_font_size": 16.0,
+  "buffer_font_size": 16.0,
   "theme": {
-    "mode": "dark",
+    "mode": "light",
     "light": "Soshoku Washi",
     "dark": "Soshoku Sumi",
   },
