@@ -33,8 +33,11 @@ export EZA_CONFIG_DIR="$HOME/.config/eza"
 alias ls="eza --color=always --long --git --icons=always --no-time --no-user --no-permissions"
 
 # ---- Zoxide (better cd) ----
-command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
-alias cd="z"
+export PATH="$PATH:$HOME/.local/bin"
+if command -v zoxide >/dev/null; then
+  eval "$(zoxide init zsh)"
+  alias cd="z"
+fi
 
 # completion styling
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
@@ -61,6 +64,9 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 [ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 
 # Go
+if [ -d /usr/local/go/bin ]; then
+  export PATH="/usr/local/go/bin:$PATH"
+fi
 command -v go >/dev/null && export PATH="$PATH:$(go env GOPATH)/bin"
 
 # Android
@@ -72,8 +78,6 @@ export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools
 export PATH="$HOME/.rbenv/bin:$PATH"
 command -v rbenv >/dev/null && eval "$(rbenv init -)"
 command -v mise >/dev/null && eval "$(mise activate zsh)"
-
-export PATH="$PATH:$HOME/.local/bin"
 
 # desc: Launch last used Android emulator
 android-sim() {
