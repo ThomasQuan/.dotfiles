@@ -1,107 +1,107 @@
 colourful: true
 
-# Soshoku Sumi palette (ash-gray paper)
-# ink #1F1D1B  muted #3D3B38  subtle #55524E  faint #716E68
-# red #6D3C33  error #76362E  green #3D4E32  ochre #61431A
-# blue #334B65  teal #314F49  purple #514363
+# Soshoku Ryū palette (Kanagawa Dragon ground)
+# ink #E6E1D6  muted #9A948C  subtle #807870
+# red #F66151  error #c4746e  green #8a9a7b  ochre #c4b28a
+# blue #7fb4ca  teal #5FC2AE  purple #D9A0A8
 
 filekinds:
-  normal: {foreground: "#1F1D1B"}
-  directory: {foreground: "#334B65"}
-  symlink: {foreground: "#55524E"}
-  pipe: {foreground: "#3D3B38"}
-  block_device: {foreground: "#6D3C33"}
-  char_device: {foreground: "#61431A"}
-  socket: {foreground: "#55524E"}
-  special: {foreground: "#514363"}
-  executable: {foreground: "#514363"}
-  mount_point: {foreground: "#716E68"}
+  normal: {foreground: "#E6E1D6"}
+  directory: {foreground: "#7fb4ca"}
+  symlink: {foreground: "#9A948C"}
+  pipe: {foreground: "#9A948C"}
+  block_device: {foreground: "#D98A5B"}
+  char_device: {foreground: "#D9A24E"}
+  socket: {foreground: "#9A948C"}
+  special: {foreground: "#D9A0A8"}
+  executable: {foreground: "#D9A0A8"}
+  mount_point: {foreground: "#9A948C"}
 
 perms:
-  user_read: {foreground: "#3D3B38"}
-  user_write: {foreground: "#716E68"}
-  user_execute_file: {foreground: "#514363"}
-  user_execute_other: {foreground: "#514363"}
-  group_read: {foreground: "#3D3B38"}
-  group_write: {foreground: "#716E68"}
-  group_execute: {foreground: "#514363"}
-  other_read: {foreground: "#3D3B38"}
-  other_write: {foreground: "#716E68"}
-  other_execute: {foreground: "#514363"}
-  special_user_file: {foreground: "#514363"}
-  special_other: {foreground: "#716E68"}
-  attribute: {foreground: "#3D3B38"}
+  user_read: {foreground: "#9A948C"}
+  user_write: {foreground: "#9A948C"}
+  user_execute_file: {foreground: "#D9A0A8"}
+  user_execute_other: {foreground: "#D9A0A8"}
+  group_read: {foreground: "#9A948C"}
+  group_write: {foreground: "#9A948C"}
+  group_execute: {foreground: "#D9A0A8"}
+  other_read: {foreground: "#9A948C"}
+  other_write: {foreground: "#9A948C"}
+  other_execute: {foreground: "#D9A0A8"}
+  special_user_file: {foreground: "#D9A0A8"}
+  special_other: {foreground: "#9A948C"}
+  attribute: {foreground: "#9A948C"}
 
 size:
-  major: {foreground: "#3D3B38"}
-  minor: {foreground: "#334B65"}
-  number_byte: {foreground: "#3D3B38"}
-  number_kilo: {foreground: "#55524E"}
-  number_mega: {foreground: "#314F49"}
-  number_giga: {foreground: "#514363"}
-  number_huge: {foreground: "#514363"}
-  unit_byte: {foreground: "#3D3B38"}
-  unit_kilo: {foreground: "#314F49"}
-  unit_mega: {foreground: "#514363"}
-  unit_giga: {foreground: "#514363"}
-  unit_huge: {foreground: "#334B65"}
+  major: {foreground: "#9A948C"}
+  minor: {foreground: "#7fb4ca"}
+  number_byte: {foreground: "#9A948C"}
+  number_kilo: {foreground: "#9A948C"}
+  number_mega: {foreground: "#5FC2AE"}
+  number_giga: {foreground: "#D9A0A8"}
+  number_huge: {foreground: "#D9A0A8"}
+  unit_byte: {foreground: "#9A948C"}
+  unit_kilo: {foreground: "#5FC2AE"}
+  unit_mega: {foreground: "#D9A0A8"}
+  unit_giga: {foreground: "#D9A0A8"}
+  unit_huge: {foreground: "#7fb4ca"}
 
 users:
-  user_you: {foreground: "#61431A"}
-  user_root: {foreground: "#76362E"}
-  user_other: {foreground: "#514363"}
-  group_yours: {foreground: "#55524E"}
-  group_other: {foreground: "#55524E"}
-  group_root: {foreground: "#76362E"}
+  user_you: {foreground: "#D9A24E"}
+  user_root: {foreground: "#c4746e"}
+  user_other: {foreground: "#D9A0A8"}
+  group_yours: {foreground: "#9A948C"}
+  group_other: {foreground: "#9A948C"}
+  group_root: {foreground: "#c4746e"}
 
 links:
-  normal: {foreground: "#334B65"}
-  multi_link_file: {foreground: "#314F49"}
+  normal: {foreground: "#7fb4ca"}
+  multi_link_file: {foreground: "#5FC2AE"}
 
 git:
-  new: {foreground: "#334B65"}
-  modified: {foreground: "#61431A"}
-  deleted: {foreground: "#76362E"}
-  renamed: {foreground: "#314F49"}
-  typechange: {foreground: "#514363"}
-  ignored: {foreground: "#55524E"}
-  conflicted: {foreground: "#6D3C33"}
+  new: {foreground: "#7fb4ca"}
+  modified: {foreground: "#c4b28a"}
+  deleted: {foreground: "#c4746e"}
+  renamed: {foreground: "#5FC2AE"}
+  typechange: {foreground: "#D9A0A8"}
+  ignored: {foreground: "#9A948C"}
+  conflicted: {foreground: "#F66151"}
 
 git_repo:
-  branch_main: {foreground: "#3D3B38"}
-  branch_other: {foreground: "#514363"}
-  git_clean: {foreground: "#334B65"}
-  git_dirty: {foreground: "#76362E"}
+  branch_main: {foreground: "#9A948C"}
+  branch_other: {foreground: "#D9A0A8"}
+  git_clean: {foreground: "#7fb4ca"}
+  git_dirty: {foreground: "#c4746e"}
 
 security_context:
-  colon: {foreground: "#3D3B38"}
-  user: {foreground: "#334B65"}
-  role: {foreground: "#514363"}
-  typ: {foreground: "#55524E"}
-  range: {foreground: "#514363"}
+  colon: {foreground: "#9A948C"}
+  user: {foreground: "#7fb4ca"}
+  role: {foreground: "#D9A0A8"}
+  typ: {foreground: "#9A948C"}
+  range: {foreground: "#D9A0A8"}
 
 file_type:
-  image: {foreground: "#61431A"}
-  video: {foreground: "#76362E"}
-  music: {foreground: "#334B65"}
-  lossless: {foreground: "#55524E"}
-  crypto: {foreground: "#716E68"}
-  document: {foreground: "#3D3B38"}
-  compressed: {foreground: "#514363"}
-  temp: {foreground: "#6D3C33"}
-  compiled: {foreground: "#314F49"}
-  build: {foreground: "#55524E"}
-  source: {foreground: "#6D3C33"}
+  image: {foreground: "#D9A24E"}
+  video: {foreground: "#c4746e"}
+  music: {foreground: "#7fb4ca"}
+  lossless: {foreground: "#9A948C"}
+  crypto: {foreground: "#807870"}
+  document: {foreground: "#9A948C"}
+  compressed: {foreground: "#D9A0A8"}
+  temp: {foreground: "#D98A5B"}
+  compiled: {foreground: "#5FC2AE"}
+  build: {foreground: "#9A948C"}
+  source: {foreground: "#D98A5B"}
 
-punctuation: {foreground: "#55524E"}
-date: {foreground: "#314F49"}
-inode: {foreground: "#3D3B38"}
-blocks: {foreground: "#55524E"}
-header: {foreground: "#3D3B38"}
-octal: {foreground: "#334B65"}
-flags: {foreground: "#514363"}
+punctuation: {foreground: "#9A948C"}
+date: {foreground: "#5FC2AE"}
+inode: {foreground: "#9A948C"}
+blocks: {foreground: "#9A948C"}
+header: {foreground: "#9A948C"}
+octal: {foreground: "#7fb4ca"}
+flags: {foreground: "#D9A0A8"}
 
-symlink_path: {foreground: "#334B65"}
-control_char: {foreground: "#314F49"}
-broken_symlink: {foreground: "#76362E"}
-broken_path_overlay: {foreground: "#55524E"}
+symlink_path: {foreground: "#7fb4ca"}
+control_char: {foreground: "#5FC2AE"}
+broken_symlink: {foreground: "#c4746e"}
+broken_path_overlay: {foreground: "#9A948C"}

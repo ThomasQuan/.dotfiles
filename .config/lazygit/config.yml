@@ -4,23 +4,27 @@ git:
   #   - colorArg: always
   #     pager: delta --dark --paging=never
 gui:
-  authorColors:
-    "*": magenta
   showNumstatInFilesView: true
   skipRewordInEditorWarning: true
   tabWidth: 2
   theme:
     activeBorderColor:
-      - "#D08770"
+      - "#F66151"
       - bold
     searchingActiveBorderColor:
-      - "#D08770"
+      - "#D9A24E"
       - bold
     inactiveBorderColor:
-      - "#4C566A"
+      - "#393836"
       - bold
     selectedLineBgColor:
-      - black
+      - "#393836"
+    optionsTextColor:
+      - "#D9A24E"
+    unstagedChangesColor:
+      - "#c4746e"
+    authorColors:
+      "*": magenta
   border: single
   nerdFontsVersion: "3"
   spinner:
