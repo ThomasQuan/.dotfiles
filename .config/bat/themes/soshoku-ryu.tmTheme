@@ -19,7 +19,7 @@
 <dict><key>name</key><string>Type</string><key>scope</key><string>entity.name.type, entity.name.class, support.type, support.class</string><key>settings</key><dict><key>foreground</key><string>#5FC2AE</string></dict></dict>
 <dict><key>name</key><string>Variable</string><key>scope</key><string>variable, variable.parameter</string><key>settings</key><dict><key>foreground</key><string>#E6E1D6</string></dict></dict>
 <dict><key>name</key><string>Special var</string><key>scope</key><string>variable.language</string><key>settings</key><dict><key>foreground</key><string>#D9A0A8</string></dict></dict>
-<dict><key>name</key><string>Property</string><key>scope</key><string>variable.other.property, meta.object-literal.key, support.type.property-name</string><key>settings</key><dict><key>foreground</key><string>#A8A29A</string></dict></dict>
+<dict><key>name</key><string>Property</string><key>scope</key><string>variable.other.property, meta.object-literal.key, support.type.property-name</string><key>settings</key><dict><key>foreground</key><string>#9F94B8</string></dict></dict>
 <dict><key>name</key><string>Tag</string><key>scope</key><string>entity.name.tag</string><key>settings</key><dict><key>foreground</key><string>#FFA066</string></dict></dict>
 <dict><key>name</key><string>Attribute</string><key>scope</key><string>entity.other.attribute-name</string><key>settings</key><dict><key>foreground</key><string>#D9A24E</string></dict></dict>
 <dict><key>name</key><string>Preproc</string><key>scope</key><string>meta.preprocessor, keyword.control.import</string><key>settings</key><dict><key>foreground</key><string>#D9A0A8</string></dict></dict>

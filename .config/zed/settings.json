@@ -137,7 +137,7 @@
       "default_config_options": {
         "mode": "build",
         "effort": "medium",
-        "model": "ai-model-router/DeepSeek V4.1 Flash",
+        "model": "ai-model-router/Claude Sonnet 5.5",
       },
       "type": "registry",
     },

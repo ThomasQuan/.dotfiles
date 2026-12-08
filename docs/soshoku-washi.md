@@ -4,7 +4,7 @@ Nov 27, 2026 · @Thomas Quan
 
 ## The pitch
 
-Soshoku is a family of ink-on-paper themes that keeps you reading from a sunlit window to a lights-off bedroom. By day, Washi sets soft sumi-ink text (#2C2825) on an unbleached washi ground (#DFD3BA). At night, Sumi swaps in the same page with the lamp turned down: ash-gray paper (#BDBAB3) that gives off a third less light than the day editor, with brighter ink (#403C37) to match. For a true dark room, Ryū sets the same pigments on Kanagawa Dragon's ground (#181616). Washi color codes with traditional Japanese pigments instead of neon. Body text measures 9.9:1 by day and 5.7:1 at night, and every code color that carries meaning clears the 4.5:1 accessibility minimum in Washi (Sumi brightens them to ~3.5:1 for dim-room readability, while Ryū keeps every token above 4.5:1 on its dark ground).
+Soshoku is a family of ink-on-paper themes that keeps you reading from a sunlit window to a lights-off bedroom. By day, Washi sets soft sumi-ink text (#2C2825) on an unbleached washi ground (#DFD3BA). At night, Sumi swaps in the same page with the lamp turned down: ash-gray paper (#BDBAB3) that gives off a third less light than the day editor, with brighter ink (#403C37) to match. For a true dark room, Ryū sets the same pigments on Kanagawa Dragon's ground (#181616), inspired by wisteria at night in Kyoto. Washi color codes with traditional Japanese pigments instead of neon. Body text measures 9.9:1 by day and 5.7:1 at night, and every code color that carries meaning clears the 4.5:1 accessibility minimum in Washi (Sumi brightens them to ~3.5:1 for dim-room readability, while Ryū keeps every token above 4.5:1 on its dark ground).
 
 ## The problem
 
@@ -143,6 +143,12 @@ The trade-off to accept: brightening the pigments on the gray page relaxes their
 
 Ryū is a second dark theme for people who already like Kanagawa Dragon. It keeps Dragon's grounds, chrome, diffs and diagnostics, but swaps in Soshoku's text and syntax colors, so the editor reads like Soshoku while the surrounding UI stays familiar.
 
+**The inspiration: wisteria at night in Kyoto**
+
+Ryū is inspired by wisteria at night in Kyoto. The ground is a dark, quiet garden after sunset. The warm pigments (keywords, functions, strings) glow like lanterns against it. The wisteria is the soft violet that stays in the background: property keys use Fujiiro 藤色 (`#9F94B8`), a muted lavender that sits behind the code instead of competing with it.
+
+Property keys were gray (`#A8A29A`) at first and blended into the ground. A saturated sky blue (`#7FB4CA`) fixed the visibility but clashed with the warm ink. Wisteria gave keys a clear hue at a contrast of 6.35:1, which is lower than body text (13.8:1), so keys stay secondary.
+
 **What comes from Kanagawa Dragon**
 
 - Editor ground `#181616`, chrome `#12120f`, raised surfaces `#1d1c19`, active line `#c5c9c50d`, selection `#39383699`, search `#8ea4a233`, borders `#393836`.
@@ -152,7 +158,7 @@ Ryū is a second dark theme for people who already like Kanagawa Dragon. It keep
 **What comes from Soshoku**
 
 - Body text `#E6E1D6`, muted `#9A948C`, line numbers `#807870`, accent `#F66151`.
-- Syntax: keywords `#E6C384` (Kanagawa carpYellow), tags `#FFA066` (Kanagawa surimiOrange), functions and links `#D98A5B` (copper), types `#5FC2AE` (teal), strings `#8FBF6A` (bamboo), numbers `#D9A24E` (ochre), constants `#F66151` (cherry), escapes `#D9A0A8` (pink), properties `#A8A29A` (stone), operators `#B8BFCB`.
+- Syntax: keywords `#E6C384` (Kanagawa carpYellow), tags `#FFA066` (Kanagawa surimiOrange), functions and links `#D98A5B` (copper), types `#5FC2AE` (teal), strings `#8FBF6A` (bamboo), numbers `#D9A24E` (ochre), constants `#F66151` (cherry), escapes `#D9A0A8` (pink), properties `#9F94B8` (Fujiiro, wisteria), operators `#B8BFCB`.
 
 Every Soshoku text and syntax color clears 4.5:1 on Dragon's `#181616` ground, except `predictive` (4.15:1), which stays faint on purpose.
 
