@@ -5,28 +5,15 @@ fi
 
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME=""
-plugins=(git asdf ansible kubectx kubectl nvm yarn npm colored-man-pages zsh-autosuggestions zsh-syntax-highlighting)
+plugins=(git colored-man-pages)
 source $ZSH/oh-my-zsh.sh
 
-# Homebrew on Linux (Linuxbrew)
-if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
-  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-fi
-
 alias vim=nvim
-
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
 autoload -U +X bashcompinit && bashcompinit
 command -v terraform >/dev/null && complete -o nospace -C "$(command -v terraform)" terraform
 
-show_file_or_dir_preview="if [ -d {} ]; then eza --tree --color=always {} | head -200; else bat -n --color=always --line-range :500 {}; fi"
-
-# ----- Bat (better cat) -----
-export BAT_THEME=soshoku-sumi
-alias cat=bat
+show_file_or_dir_preview="if [ -d {} ]; then eza --tree --color=always {} | head -200; else cat -n {} | head -500; fi"
 
 # ---- Eza (better ls) -----
 export EZA_CONFIG_DIR="$HOME/.config/eza"
@@ -43,14 +30,10 @@ fi
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' menu no
-zstyle ':fzf-tab:*' use-fzf-default-opts yes
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --icons -a --group-directories-first --git --color=always $realpath'
-zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'eza -1 --icons -a --group-directories-first --git --color=always $realpath'
 
 # ---- Prompt ----
-for p10k_theme in "$ZSH_CUSTOM/themes/powerlevel10k/powerlevel10k.zsh-theme" /home/linuxbrew/.linuxbrew/share/powerlevel10k/powerlevel10k.zsh-theme; do
-  [ -f "$p10k_theme" ] && source "$p10k_theme" && break
-done
+p10k_theme="$ZSH_CUSTOM/themes/powerlevel10k/powerlevel10k.zsh-theme"
+[ -f "$p10k_theme" ] && source "$p10k_theme"
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 alias fetch="sh $HOME/.config/fetch.sh"

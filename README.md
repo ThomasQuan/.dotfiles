@@ -8,7 +8,7 @@ This repository holds the dotfiles for a macOS laptop and a Windows WSL2 machine
 
 1. [Stow](install.sh) - creates symlinks from this repository into `$HOME`. A symlink is a file that points to another file.
 2. [Submodules](.gitmodules) - `.config/nvim` and `extras/soshoku-washi` are git submodules. A submodule is a separate repository pinned inside this repository.
-3. [install.sh](install.sh) - installs Homebrew, runs `brew bundle`, pulls the submodules, runs `stow .`, rebuilds the bat cache, and reloads the shell. Homebrew is a package manager.
+3. [install.sh](install.sh) - installs the packages for the branch: Homebrew on `main`, a minimal apt setup on `window` (zsh, powerlevel10k, Neovim, eza, and zoxide). It pulls the submodules, runs `stow .`, and reloads the shell. Homebrew is a package manager.
 4. [.stow-local-ignore](.stow-local-ignore) - lists the paths that stow skips. The list differs by branch.
 
 ## Theme
@@ -34,8 +34,8 @@ This repository holds the dotfiles for a macOS laptop and a Windows WSL2 machine
 
 ## Shell
 
-1. [zsh](.zshrc) - the shell config. It loads Oh My Zsh, a zsh framework, plus plugins, aliases, and tool paths. It aliases `cat` to `bat`, `ls` to `eza`, and `cd` to `zoxide`. The `main` branch adds macOS helpers for Xcode, Android Studio, and the iOS simulator. The `window` branch adds an Android emulator helper.
-2. [Powerlevel10k](.p10k.zsh) - the prompt config. It uses the lean style and the Sumi palette.
+1. [zsh](.zshrc) - the shell config. It loads Oh My Zsh, a zsh framework, plus plugins, aliases, and tool paths. It aliases `ls` to `eza` and `cd` to `zoxide`. The `main` branch also aliases `cat` to `bat`. The `main` branch adds macOS helpers for Xcode, Android Studio, and the iOS simulator. The `window` branch adds an Android emulator helper.
+2. [Powerlevel10k](.p10k.zsh) - the prompt config. It uses the lean style and the Ryū palette.
 3. [fetch](.config/fetch.sh) - prints a small box with the user name and the host name.
 
 ## Editor
@@ -74,7 +74,7 @@ This repository holds the dotfiles for a macOS laptop and a Windows WSL2 machine
 
 ## Install and Bootstrap
 
-1. [install.sh](install.sh) - the bootstrap script. It installs Homebrew, runs `brew bundle`, pulls the submodules, runs `stow .`, rebuilds the bat cache, and reloads the shell. The `main` branch also sets two macOS defaults and starts JankyBorders.
+1. [install.sh](install.sh) - the bootstrap script. It installs the packages for the branch: Homebrew on `main`, a minimal apt setup on `window` (zsh, powerlevel10k, Neovim, eza, and zoxide). It pulls the submodules, runs `stow .`, and reloads the shell. The `main` branch also sets two macOS defaults and starts JankyBorders.
 2. [Brewfile](Brewfile) - lists the Homebrew packages. The `window` branch has 27 brews. The `main` branch has 28 brews, 2 taps, and 9 casks (Source: `Brewfile` on each branch).
 3. [.gitmodules](.gitmodules) - lists the two submodules: `.config/nvim` and `extras/soshoku-washi`.
 4. [.stow-local-ignore](.stow-local-ignore) - lists the paths that stow skips. The list differs by branch.
